@@ -15,3 +15,5 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
+// Store Provider to Entire App//so that any component use that store and access Data//

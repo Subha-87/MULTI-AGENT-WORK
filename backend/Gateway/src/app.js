@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser"
 import userRouter from "./routes/userRoute.js"
 import { proxyWithHeader } from "./utils/proxyHeader.js"
 import protect from "./middleware/authMiddleware.js"
+import morgan from "morgan"
 
 
 const app = express()
@@ -18,6 +19,7 @@ app.use(cors({
     credentials:true
 }))
 
+app.use(morgan("dev"))
 app.use(cookieParser())
 
 /*app.use((req, res, next) => {

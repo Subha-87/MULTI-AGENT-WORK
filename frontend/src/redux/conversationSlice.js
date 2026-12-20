@@ -1,24 +1,41 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// data packet container//
 const conversationSlice = createSlice({
-  name: "conversation",  // reducer name
+  // "conversation slice has now two state component"
+  name: "conversation", // reducer name
   initialState: {
-    conversations: [], // state name //
+    conversation: [], // state name //
     selectedConversation: null,
+    convTitle: "",
   },
   reducers: {
     setConversation: (state, action) => {
       //console.log("reducer:",action.payload)
-      state.conversations = Array.isArray(action.payload) ? action.payload : [];
+      state.conversation = Array.isArray(action.payload) ? action.payload : [];
     },
     addConversation: (state, action) => {
-      state.conversations.unshift(action.payload);
+      state.conversation.unshift(action.payload);
     },
     setSelectConversation: (state, action) => {
       state.selectedConversation = action.payload;
     },
+    setConvTitle: (state, action) => {
+      const { title, conversationId } = action.payload;
+      state.conversation = state.conversation.map((conv) =>
+        conv._id == conversationId ? { ...conv, title } : { conv },
+      );
+      if(state.selectedConversation?._id ==conversationId){
+           state.selectedConversation={...state.selectedConversation,title}
+      }
+    },
   },
 });
 
-export const { setConversation, addConversation,setSelectConversation } = conversationSlice.actions;
+export const {
+  setConversation,
+  addConversation,
+  setSelectConversation,
+  setConvTitle,
+} = conversationSlice.actions;
 export default conversationSlice.reducer;

@@ -5,6 +5,8 @@ import { Button } from "@mui/material";
 import { signOut } from "firebase/auth";
 import { auth } from "@/utils/firebase";
 import apiAxios from "@/utils/axiosUtils";
+import { IconButton } from "@mui/material";
+import { LogOut } from "lucide-react";
 
 export default function Logout() {
   const router = useRouter();
@@ -14,8 +16,8 @@ export default function Logout() {
     try {
       setLoading(true);
       //Destroy Backend Session//
-      const resposne = await apiAxios.post("/api/auth/User/Userlogout"); 
-      console.log(resposne)
+      const resposne = await apiAxios.post("/api/auth/User/Userlogout");
+      console.log(resposne);
 
       // Clear Firebaseclient authentication//
       await signOut(auth);
@@ -29,13 +31,19 @@ export default function Logout() {
   };
 
   return (
-    <Button
-      variant="outlined"
-      color="error"
+    <IconButton
       onClick={handleLogout}
-      disabled={loading}
+      title="Logout"
+      sx={{
+        color: "#9999a5",
+        borderRadius: "9px",
+        "&:hover": {
+          color: "#ff7777",
+          background: "rgba(255, 80, 80, 0.1)",
+        },
+      }}
     >
-      {loading ? "Logging out..." : "Logout"}
-    </Button>
+      <LogOut size={18} />
+    </IconButton>
   );
 }

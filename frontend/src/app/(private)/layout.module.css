@@ -1,3 +1,7 @@
+body{
+  margin:0;
+  padding:0
+}
 .container {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -8,17 +12,18 @@
 
 .sidebar {
   display: grid;
-  grid-template-rows: 20% 50% 30%;
+  grid-template-rows: 76px minmax(0, 1fr) auto;
   height: 100%;
   min-height: 0;
-  background: black;
-  color: white;
-  border: 1px solid green;
   overflow: hidden;
+  background: #171717;
+  color: #ececec;
+  border-right: 1px solid #303036;
 }
 
 .main {
   min-width: 0;
   min-height: 0;
+  height: 100%;
   overflow-y: auto;
 }

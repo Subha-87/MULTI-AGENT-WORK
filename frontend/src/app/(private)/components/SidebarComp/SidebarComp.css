@@ -1,0 +1,362 @@
+
+/* ==========================================
+   SIDEBAR ROOT
+========================================== */
+
+.sidebarContent {
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #171717;
+  color: #ececec;
+}
+
+/* ==========================================
+   TOP SECTION / BRAND
+========================================== */
+
+.sidebarTop {
+  padding: 12px 14px;
+  border-bottom: 1px solid #303036;
+}
+
+.newChatWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+  color: #f4f4f5;
+}
+
+.brandIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  color: white;
+}
+
+.brandVersion {
+  align-self: flex-start;
+  margin-top: 1px;
+  color: #a5a5f5;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* New Chat Button */
+
+.newChatButton.MuiButton-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #34343d;
+  border: 1px solid #494953;
+  color: #eeeeff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.newChatButton.MuiButton-root:hover {
+  background: #45455a;
+  border-color: #7373a8;
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   MIDDLE SECTION / HISTORY
+========================================== */
+
+.sidebarHistory {
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 10px;
+}
+
+.historyWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Heading */
+
+.historyHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 13px 9px 12px;
+  color: #85858f;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.historyCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #292930;
+  color: #a6a6b0;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+/* History Scroll Area */
+
+.historyList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 2px 12px;
+}
+
+/* Custom Scrollbar */
+
+.historyList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.historyList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.historyList::-webkit-scrollbar-thumb {
+  background: #393941;
+  border-radius: 10px;
+}
+
+.historyList::-webkit-scrollbar-thumb:hover {
+  background: #555560;
+}
+
+/* Individual History Item */
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #b6b6c0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.historyItem:hover {
+  background: #27272e;
+  color: #ffffff;
+}
+
+.historyIcon {
+  flex-shrink: 0;
+  color: #888894;
+  transition: color 0.2s ease;
+}
+
+.historyTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  font-weight: 450;
+}
+
+/* Selected Conversation */
+
+.historyItemActive {
+  background: #292936;
+  border-color: #41415a;
+  color: #ffffff;
+}
+
+.historyItemActive .historyIcon {
+  color: #9292ff;
+}
+
+.historyItemActive:hover {
+  background: #323244;
+}
+
+/* Empty History */
+
+.emptyHistory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 100%;
+  min-height: 130px;
+  color: #71717e;
+  text-align: center;
+}
+
+.emptyHistory p {
+  margin: 0;
+  color: #b0b0ba;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emptyHistory span {
+  font-size: 11px;
+}
+
+/* ==========================================
+   BOTTOM SECTION / USER PROFILE
+========================================== */
+
+.sidebarBottom {
+  padding: 12px;
+  border-top: 1px solid #303036;
+  background: #191919;
+}
+
+.profileWrapper {
+  width: 100%;
+}
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  transition: background 0.2s ease;
+}
+
+.profileCard:hover {
+  background: #25252b;
+  border-color: #373740;
+}
+
+/* Avatar */
+
+.profileAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profileAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* User Details */
+
+.profileDetails {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.profileName {
+  overflow: hidden;
+  color: #eeeeef;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.profileEmail {
+  overflow: hidden;
+  color: #85858f;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Logout Component Container */
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  .sidebarContent {
+    grid-template-rows: 76px minmax(0, 1fr) auto;
+  }
+
+  .sidebarTop {
+    padding: 12px 9px;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+
+  .newChatButton.MuiButton-root {
+    padding: 8px;
+    font-size: 11px;
+  }
+}

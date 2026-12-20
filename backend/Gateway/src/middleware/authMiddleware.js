@@ -8,7 +8,7 @@ const protect = async(req,resp,next) => {
             return resp.status(400).json({message:"Unauthorized",success:false})
         }
         const session = await redis.get(`session-${sessionId}`)
-        console.log("Redis Session:",session)
+        //console.log("Redis Session:",session)
         if(!session) return resp.status(400).json({message:"Session Expired",success:false})
         req.user = JSON.parse(session)    
         next()

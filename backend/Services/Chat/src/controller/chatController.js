@@ -13,7 +13,7 @@ export const createConveration = async (req, resp) => {
     return resp.status(200).json({
       success: true,
       message: "Create Conversation",
-      data: conversation,  // create one coveration object
+      data: conversation, // create one coveration object
     });
   } catch (error) {
     return resp.status(500).json({
@@ -50,12 +50,12 @@ export const getConversations = async (req, resp) => {
 export const updateConversation = async (req, resp) => {
   try {
     const { id, title } = req.body;
-    await conversationModel.findByIdAndUpdate(id, {
+    const result = await conversationModel.findByIdAndUpdate(id, {
       title,
     });
     return resp
       .status(200)
-      .json({ success: true, message: "conversation updated" });
+      .json({ success: true, message: "conversation updated",data:result });
   } catch (error) {
     return resp.status(500).json({
       success: false,
@@ -66,11 +66,12 @@ export const updateConversation = async (req, resp) => {
 
 export const saveMessage = async (req, resp) => {
   try {
-    const { conversationId, role, content } = req.body;
+    const { conversationId, role, content,images } = req.body;
     const payloadMsg = {
       conversationId,
       role,
       content,
+      images,
     };
     const result = await messageModel.create(payloadMsg);
     return resp.status(200).json({
@@ -91,9 +92,8 @@ export const getMessages = async (req, resp) => {
     const { conversationId } = req.params;
     const userId = req.headers["x-user-id"];
 
-    const result = await messageModel
-      .find({ conversationId: conversationId})
-      .sort({ updatedAt: -1 });
+    const result = await messageModel.find({ conversationId: conversationId });
+
     return resp.status(200).json({
       success: true,
       message: "Message Fetched Successful",

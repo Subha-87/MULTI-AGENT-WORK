@@ -9,7 +9,8 @@ const mesagesSchema = new Schema({
         type:String,
         enum:["user","assistant"]
     },
-    content:String
+    content:String,
+    images:[String] // arrays of string//
 },{
     timestamps:true
 })
